@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Gestor de Series y Películas
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web cliente-servidor para gestionar series y películas con React (frontend) y PHP + MySQL (backend) en XAMPP.
 
-## Available Scripts
+## Funcionalidades
 
-In the project directory, you can run:
+- Login y registro de usuarios.
+- Listado de elementos (series/películas).
+- Creación de nuevos elementos.
+- Edición de elementos existentes.
+- Eliminación de elementos.
+- Filtros por título, tipo, estado, género y favoritos.
+- Marcado de favoritos.
+- Estado vista / no vista.
+- Manejo básico de carga y errores.
 
-### `npm start`
+## Tecnologías usadas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Frontend: React, React Router, Axios.
+- Backend: PHP (API REST), PDO.
+- Base de datos: MySQL.
+- Entorno: XAMPP.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Estructura
 
-### `npm test`
+- `backend/` API PHP (`usuarios.php`, `elementos.php`, `generos.php`, `db.php`).
+- `bd/.sql` Script de creación de base de datos y datos de prueba.
+- `gestor-series/` Frontend React.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Instalación y ejecución
 
-### `npm run build`
+### 1) Base de datos
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Abre phpMyAdmin.
+2. Importa `bd/.sql`.
+3. Verifica que exista la base `gestor_series_peliculas`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Usuarios de prueba:
+- `admin` / `admin123`
+- `user1` / `user123`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 2) Backend (XAMPP)
 
-### `npm run eject`
+1. Copia el proyecto en `htdocs` (ya está en este caso).
+2. Inicia Apache y MySQL desde XAMPP.
+3. Revisa credenciales en `backend/db.php`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+API base:
+- `http://localhost/gestor_series_peliculas/backend`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 3) Frontend
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+En `gestor-series/`:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install
+npm start
+```
 
-## Learn More
+La app se abrirá en `http://localhost:3000` (o el siguiente puerto disponible).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Endpoints principales
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `POST /usuarios.php?accion=login`
+- `POST /usuarios.php?accion=register`
+- `GET /generos.php`
+- `GET /elementos.php`
+- `GET /elementos.php/{id}`
+- `POST /elementos.php`
+- `PUT /elementos.php/{id}`
+- `PATCH /elementos.php/{id}`
+- `DELETE /elementos.php/{id}`
 
-### Code Splitting
+> Las rutas de `elementos` requieren `user_id` y `rol` como query params para esta versión académica.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Capturas de pantalla
 
-### Analyzing the Bundle Size
+Añade aquí tus capturas para la entrega:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Pantalla de login.
+2. Dashboard con listado y filtros.
+3. Formulario de alta/edición.

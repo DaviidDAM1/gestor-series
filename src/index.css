@@ -3,8 +3,15 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(77, 148, 255, 0.16), transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(54, 108, 214, 0.18), transparent 38%),
+    radial-gradient(circle at 80% 88%, rgba(120, 176, 255, 0.14), transparent 33%),
+    linear-gradient(180deg, #f4f8ff 0%, #ebf3ff 100%);
+  color: #152036;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
 }
 
 code {
